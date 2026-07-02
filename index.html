@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AETHERIUM — The Operating System for the Next Reality</title>
+  <meta name="description" content="AETHERIUM is a spatial intelligence platform for building, rendering and inhabiting persistent digital universes." />
+
+  <!-- Fonts: Orbitron for display/eyebrow, Inter for body, JetBrains Mono for data readouts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ FIXED 3D BACKGROUND CANVAS ============ -->
+  <!-- Three.js renders the particle field + wireframe core into this canvas.
+       It sits behind all content at all times. -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient gradient glow layer, purely CSS, sits above canvas / below UI -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Mouse-follow holographic cursor glow -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="siteNav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__brand">
+        <span class="nav__brand-mark">◈</span>
+        <span>AETHERIUM</span>
+      </a>
+
+      <nav class="nav__links" id="navLinks">
+        <a href="#features" class="nav__link">Features</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#stats" class="nav__link">Index</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn btn--ghost nav__cta">Request Access</a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow__dot"></span> SYS.STATUS — ONLINE · BUILD 4.0.1
+        </p>
+
+        <h1 class="hero__title" data-reveal>
+          Build the universe
+          <span class="hero__title-line">
+            <span class="text-gradient">that builds itself.</span>
+          </span>
+        </h1>
+
+        <p class="hero__subtitle" data-reveal>
+          AETHERIUM is a spatial intelligence platform for composing persistent, living digital worlds —
+          rendered in real time, reasoned about by autonomous agents, and inhabited by millions at once.
+        </p>
+
+        <div class="hero__actions" data-reveal>
+          <a href="#contact" class="btn btn--primary">
+            <span>Enter the Universe</span>
+          </a>
+          <a href="#features" class="btn btn--secondary">
+            <span>Explore Capabilities</span>
+          </a>
+        </div>
+
+        <div class="hero__meta" data-reveal>
+          <div class="hero__meta-item">
+            <span class="mono">01</span>
+            <span>Real-time spatial rendering</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="mono">02</span>
+            <span>Autonomous world agents</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="mono">03</span>
+            <span>Zero-friction deployment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOGO / TRUST STRIP ============ -->
+    <section class="strip" aria-label="Trusted by">
+      <div class="strip__inner" data-reveal>
+        <span class="strip__label mono">DEPLOYED ACROSS</span>
+        <div class="strip__items">
+          <span>ORBITAL LABS</span>
+          <span>VESSEL STUDIOS</span>
+          <span>HALCYON</span>
+          <span>DEEPFIELD</span>
+          <span>MERIDIAN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="features" id="features">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__dot"></span> CAPABILITIES</p>
+        <h2 class="section-title">Every layer of the stack, <span class="text-gradient">unified.</span></h2>
+        <p class="section-subtitle">
+          From photon to persona — AETHERIUM handles rendering, simulation, and agent cognition
+          as one continuous system instead of three disconnected pipelines.
+        </p>
+      </div>
+
+      <div class="features__grid">
+        <article class="glass-panel feature-card" data-reveal>
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4L44 16V32L24 44L4 32V16L24 4Z" stroke="currentColor" stroke-width="1.5"/><path d="M24 4V44M4 16L44 32M44 16L4 32" stroke="currentColor" stroke-width="1"/></svg>
+          </div>
+          <h3>Real-time Spatial Engine</h3>
+          <p>A GPU-native renderer that streams infinite worlds at 90fps, adapting geometry and lighting to every device without a single loading screen.</p>
+        </article>
+
+        <article class="glass-panel feature-card" data-reveal>
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1"/><circle cx="24" cy="6" r="2" fill="currentColor"/><circle cx="42" cy="24" r="2" fill="currentColor"/></svg>
+          </div>
+          <h3>Autonomous World Agents</h3>
+          <p>Populate your universe with agents that hold memory, form relationships, and adapt to the people who visit — no scripting required.</p>
+        </article>
+
+        <article class="glass-panel feature-card" data-reveal>
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 20H40M20 8V40" stroke="currentColor" stroke-width="1"/></svg>
+          </div>
+          <h3>Composable Layers</h3>
+          <p>Terrain, physics, lighting and logic ship as independent layers you can swap, version, and roll back like any other codebase.</p>
+        </article>
+
+        <article class="glass-panel feature-card" data-reveal>
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 6L28 20L42 24L28 28L24 42L20 28L6 24L20 20L24 6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Adaptive Lighting</h3>
+          <p>Global illumination recalculates per-frame, so every panel of glass, every reflection, and every neon edge stays physically true.</p>
+        </article>
+
+        <article class="glass-panel feature-card" data-reveal>
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M14 34C14 24 18 18 24 18C30 18 34 24 34 34" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Presence at Scale</h3>
+          <p>A mesh-networked backbone synchronizes millions of concurrent visitors with sub-40ms latency, anywhere on the planet.</p>
+        </article>
+
+        <article class="glass-panel feature-card" data-reveal>
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M8 24L20 36L40 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>One-command Deploy</h3>
+          <p>Push a world from your local editor straight to the edge network. No servers to provision, no infrastructure to babysit.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="about__grid">
+        <div class="about__copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot"></span> ABOUT AETHERIUM</p>
+          <h2 class="section-title">
+            We stopped treating <span class="text-gradient">virtual worlds</span> like websites.
+          </h2>
+          <p class="about__text">
+            Most platforms bolt a 3D viewer onto a database and call it a metaverse. AETHERIUM was built the
+            other way around — a simulation core first, with rendering, networking, and interface layered on top.
+            The result is a universe that behaves consistently whether one person is inside it or ten million.
+          </p>
+          <p class="about__text">
+            Founded by a team out of distributed-systems and real-time graphics research, we're building the
+            substrate we wished existed: one honest system for spatial computing, not a stack of workarounds.
+          </p>
+          <a href="#contact" class="btn btn--secondary">Read the Manifesto</a>
+        </div>
+
+        <div class="about__panel glass-panel" data-reveal>
+          <div class="about__panel-header mono">
+            <span>WORLD.CORE — TELEMETRY</span>
+            <span class="pulse-dot"></span>
+          </div>
+          <ul class="about__panel-list mono">
+            <li><span>Render latency</span><span>4.2ms</span></li>
+            <li><span>Active agents</span><span>212,904</span></li>
+            <li><span>Sync integrity</span><span>99.998%</span></li>
+            <li><span>Edge nodes</span><span>184</span></li>
+          </ul>
+          <div class="about__panel-visual" aria-hidden="true">
+            <div class="waveform">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" id="stats">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__dot"></span> THE INDEX</p>
+        <h2 class="section-title">Numbers from inside the <span class="text-gradient">live network.</span></h2>
+      </div>
+
+      <div class="stats__grid">
+        <div class="glass-panel stat-card" data-reveal>
+          <span class="stat-card__value mono" data-count-to="14200000" data-suffix="+">0</span>
+          <span class="stat-card__label">Active worlds hosted</span>
+        </div>
+        <div class="glass-panel stat-card" data-reveal>
+          <span class="stat-card__value mono" data-count-to="99.99" data-decimals="2" data-suffix="%">0</span>
+          <span class="stat-card__label">Network uptime</span>
+        </div>
+        <div class="glass-panel stat-card" data-reveal>
+          <span class="stat-card__value mono" data-count-to="184" data-suffix="">0</span>
+          <span class="stat-card__label">Edge render nodes</span>
+        </div>
+        <div class="glass-panel stat-card" data-reveal>
+          <span class="stat-card__value mono" data-count-to="40" data-suffix="ms">0</span>
+          <span class="stat-card__label">Median global latency</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="glass-panel contact__panel" data-reveal>
+        <div class="contact__intro">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> GET IN</p>
+          <h2 class="section-title">Request early access.</h2>
+          <p class="section-subtitle">
+            Tell us what you're building. Studio access opens in cohorts — we reply to every request within
+            two business days.
+          </p>
+        </div>
+
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Jordan Vale" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="jordan@studio.com" required />
+          </div>
+          <div class="field">
+            <label for="project">What are you building?</label>
+            <textarea id="project" name="project" rows="4" placeholder="A persistent world for..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary contact__submit">
+            <span>Submit Request</span>
+          </button>
+          <p class="contact__note mono" id="formNote">TRANSMISSION READY</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="nav__brand">
+          <span class="nav__brand-mark">◈</span>
+          <span>AETHERIUM</span>
+        </a>
+        <p>The operating system for the next reality.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#stats">Index</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#about">Manifesto</a>
+        <a href="#contact">Contact</a>
+        <a href="#top">Careers</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Connect</h4>
+        <a href="#top">Twitter / X</a>
+        <a href="#top">GitHub</a>
+        <a href="#top">Discord</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 AETHERIUM Systems. All rights reserved.</span>
+      <span class="mono">BUILD 4.0.1 · STATUS: ONLINE</span>
+    </div>
+  </footer>
+
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
